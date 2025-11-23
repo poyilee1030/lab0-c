@@ -7,7 +7,7 @@
 /* Create an empty queue */
 struct list_head *q_new()
 {
-    struct list_head *new_head = malloc(sizeof(struct list_head));
+    struct list_head *new_head = test_malloc(sizeof(struct list_head));
     if (!new_head)
         return NULL;
     new_head->next = new_head;
@@ -311,7 +311,7 @@ void q_sort(struct list_head *head, bool descend)
         const element_t *right_entry =
             list_first_entry(&right_half, element_t, list);
 
-        bool comparison = strcmp(left_entry->value, right_entry->value) < 0;
+        bool comparison = strcmp(left_entry->value, right_entry->value) <= 0;
         if (descend ? !comparison : comparison) {
             list_move_tail(head->next, &temp_head);
         } else {
